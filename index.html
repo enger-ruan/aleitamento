@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#0E7C74">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Aleitamento">
+    <meta name="description" content="Painel de acompanhamento das orientações sobre aleitamento materno na 1ª consulta do pré-natal de alto risco.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Painel de Aleitamento · 1ª consulta">
+    <meta property="og:description" content="Acompanhamento das orientações sobre aleitamento materno na 1ª consulta.">
+    <meta property="og:image" content="https://enger-ruan.github.io/aleitamento/icon-512.png">
+    <meta property="og:url" content="https://enger-ruan.github.io/aleitamento/">
+    <title>Painel de Aleitamento · 1ª consulta</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="./icon-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+    <noscript><meta http-equiv="refresh" content="0;url=https://script.google.com/macros/s/AKfycbxDWGsrM3MV5pAwkIXlXxFoMS49fOKFNUmO-Xgy9UGkVlHaQuJddhsO823ZYLP36Z-u/exec"></noscript>
+    <style>
+      :root {
+        --chao: #F4F6F5; --sup: #FFFFFF; --sup-2: #F7F9F8;
+        --tinta: #15292B; --tinta-2: #4E6264; --tinta-3: #5A6D6F;
+        --fio: #0E7C74; --fio-h: #0B6B64; --fio-t: #DCEFEC;
+        --borda: rgba(21, 41, 43, .09); --btn-t: #FFFFFF;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --chao: #0D1617; --sup: #152325; --sup-2: #1C2D30;
+          --tinta: #ECF4F3; --tinta-2: #A6BDBC; --tinta-3: #87A2A1;
+          --fio: #24B4A8; --fio-h: #38C6BA; --fio-t: rgba(36, 180, 168, .18);
+          --borda: rgba(212, 232, 229, .14); --btn-t: #061A18;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; min-height: 100dvh;
+        display: grid; place-items: center; padding: 24px;
+        background: var(--chao); color: var(--tinta);
+        font: 400 15px/1.48 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main {
+        width: min(440px, 100%); padding: 34px 30px 28px;
+        background: var(--sup); border-radius: 22px;
+        box-shadow: 0 12px 32px -16px rgba(0, 0, 0, .18), 0 0 0 1px var(--borda);
+        display: grid; justify-items: center; gap: 12px; text-align: center;
+      }
+      .app-icone {
+        width: 72px; height: 72px; border-radius: 18px;
+        box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .25), 0 0 0 1px var(--borda);
+      }
+      h1 { margin: 4px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+      p { margin: 0; color: var(--tinta-2); text-wrap: pretty; }
+      .acoes { width: 100%; display: grid; gap: 10px; margin-top: 10px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        width: 100%; height: 42px; padding: 0 18px;
+        border: 0; border-radius: 11px; cursor: pointer;
+        font: 600 15px/1 inherit; text-decoration: none;
+        transition: background-color 150ms ease, transform 120ms cubic-bezier(.23, 1, .32, 1);
+      }
+      .btn:active { transform: scale(.97); }
+      .btn-primario { background: var(--fio); color: var(--btn-t); }
+      .btn-primario:hover { background: var(--fio-h); }
+      .btn-secundario { background: var(--sup-2); color: var(--tinta); box-shadow: inset 0 0 0 1px var(--borda); }
+      .dica { margin-top: 6px; font-size: 13px; color: var(--tinta-3); line-height: 1.5; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="app-icone" src="./icon-192.png" alt="Painel de Aleitamento" width="72" height="72">
+      <h1>Painel de Aleitamento</h1>
+      <p id="sub">Abrindo o painel de orientação na 1ª consulta…</p>
+      <div class="acoes">
+        <button type="button" class="btn btn-primario" id="btn-instalar" hidden>Instalar aplicativo no dispositivo</button>
+        <a class="btn btn-primario" id="btn-abrir" href="https://script.google.com/macros/s/AKfycbxDWGsrM3MV5pAwkIXlXxFoMS49fOKFNUmO-Xgy9UGkVlHaQuJddhsO823ZYLP36Z-u/exec">Abrir painel agora</a>
+      </div>
+      <p class="dica" id="dica" hidden></p>
+    </main>
+    <script>
+      (function () {
+        var DESTINO = 'https://script.google.com/macros/s/AKfycbxDWGsrM3MV5pAwkIXlXxFoMS49fOKFNUmO-Xgy9UGkVlHaQuJddhsO823ZYLP36Z-u/exec';
+        var params = new URLSearchParams(location.search);
+        var modoInstalar = params.has('instalar');
+        var instalado = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        var btnInstalar = document.getElementById('btn-instalar');
+        var btnAbrir = document.getElementById('btn-abrir');
+        var sub = document.getElementById('sub');
+        var dica = document.getElementById('dica');
+        var promptEvento = null;
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        }
+
+        if (!modoInstalar || instalado) {
+          window.location.replace(DESTINO);
+          return;
+        }
+
+        sub.textContent = 'Instale o painel como aplicativo com ícone na Área de Trabalho e abertura em janela própria.';
+        btnAbrir.className = 'btn btn-secundario';
+        dica.hidden = false;
+        var ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        dica.textContent = ios
+          ? 'No Safari do iPhone/iPad, toque em Compartilhar e depois em “Adicionar à Tela de Início”.'
+          : 'Se o botão de instalação não aparecer automaticamente, use o menu do navegador (⋮ ou ⋯) → Instalar aplicativo.';
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          promptEvento = e;
+          btnInstalar.hidden = false;
+          dica.textContent = 'Clique em “Instalar aplicativo no dispositivo” para criar o atalho com o ícone oficial.';
+        });
+
+        btnInstalar.addEventListener('click', function () {
+          if (!promptEvento) return;
+          promptEvento.prompt();
+          promptEvento.userChoice.then(function (res) {
+            promptEvento = null;
+            if (res && res.outcome === 'accepted') {
+              btnInstalar.hidden = true;
+              dica.textContent = 'Aplicativo instalado! Agora você pode abrir direto pelo ícone na Área de Trabalho.';
+            }
+          });
+        });
+
+        window.addEventListener('appinstalled', function () {
+          btnInstalar.hidden = true;
+          dica.textContent = 'Aplicativo instalado com sucesso!';
+        });
+      })();
+    </script>
+  </body>
+</html>
